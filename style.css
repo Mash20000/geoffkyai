@@ -1,5 +1,5 @@
 /* ==========================================================
-   Geoff Support Website: single stylesheet (replaces style.css + pgcss.css)
+   Geoff Support Website: Liquid Glass UI
    ========================================================== */
 
 *,
@@ -17,39 +17,59 @@
 
     /* spacing */
     --space: 1rem;
-    --radius: 10px;
+    --radius: 22px;
 
     /* colors */
-    --dark: #000;
     --text: #fff;
-    --bg: #475569;
-    --alt-bg: #1e2938;
-    --accent: #2fa;
-    --highlight: #ffe600;
-    --link: #ffc0cb;
-    --heading: #8cff4d;
-    --panel: rgba(30, 41, 56, 0.82);
-    --card: #312742;
+    --text-soft: rgba(255, 255, 255, 0.82);
+    --accent: #5ef2d0;
+    --highlight: #ffe97a;
+
+    /* liquid glass tokens */
+    --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06));
+    --glass-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.1));
+    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+    --glass-blur: blur(20px) saturate(180%);
+    --glass-shadow:
+        0 10px 32px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 0 24px rgba(255, 255, 255, 0.06);
 }
 
 html {
     scroll-behavior: smooth;
 }
 
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+/* body and the magnifier's page copy share the same look so the lens matches exactly */
+body,
+.lens-page {
     font-family: var(--font);
     font-size: var(--fs);
     line-height: 1.65;
-    background: var(--bg);
     color: var(--text);
+    background:
+        radial-gradient(ellipse 60% 40% at 12% 6%, rgba(94, 242, 208, 0.55), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 88% 14%, rgba(124, 58, 237, 0.6), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 78% 88%, rgba(236, 72, 153, 0.5), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 14% 86%, rgba(37, 99, 235, 0.55), transparent 70%),
+        url("wall/bg21.jpg") center / cover no-repeat,
+        #0b1020;
+    display: flex;
+    flex-direction: column;
+}
+
+body {
+    min-height: 100vh;
 }
 
 img {
     max-width: 100%;
     display: block;
+}
+
+a {
+    color: inherit;
 }
 
 /* ---------- Accessibility ---------- */
@@ -59,8 +79,9 @@ img {
     left: -999px;
     top: 0;
     background: var(--highlight);
-    color: var(--dark);
+    color: #111;
     padding: 0.5rem 1rem;
+    border-radius: 0 0 12px 0;
     z-index: 100;
 }
 
@@ -85,36 +106,52 @@ img {
 }
 
 .logo {
-    width: 80px;
-    height: 80px;
+    width: 84px;
+    height: 84px;
     flex-shrink: 0;
     display: grid;
     place-content: center;
-    border: 4px solid var(--accent);
     border-radius: 50%;
-    box-shadow: 0 0 10px var(--accent);
-    background: radial-gradient(#000, #808080);
+    background: var(--glass-fill-strong);
+    border: var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow), 0 0 22px rgba(94, 242, 208, 0.45);
     color: var(--text);
     font-size: 0.9rem;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-decoration: none;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo:hover {
+    transform: scale(1.08) rotate(-3deg);
 }
 
 .site-title {
     font-size: clamp(1.1rem, 1rem + 1vw, 1.6rem);
     font-weight: 700;
-    color: var(--text);
     text-align: center;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     text-decoration: underline 2px var(--highlight);
-    text-underline-offset: 6px;
+    text-underline-offset: 7px;
 }
 
 /* ---------- Navigation ---------- */
 
 .nav {
-    background: var(--alt-bg);
-    border-block: 2px solid var(--dark);
+    width: fit-content;
+    max-width: calc(100% - 2 * var(--space));
+    margin: 0 auto;
+    border-radius: 999px;
+    background: var(--glass-fill);
+    border: var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
 }
 
 .nav ul {
@@ -122,32 +159,35 @@ img {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem var(--space);
+    gap: 0.35rem;
+    padding: 0.4rem;
 }
 
 .nav a {
     display: block;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid #808080;
-    border-radius: 6px;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
     color: var(--text);
     font-size: 0.95rem;
     font-weight: 700;
+    letter-spacing: 0.4px;
     text-decoration: none;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    transition: background-color 0.25s, border-color 0.25s, transform 0.25s;
 }
 
 .nav a:hover {
-    background: var(--accent);
-    color: var(--dark);
-    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
 }
 
 .nav a[aria-current="page"] {
-    background: var(--highlight);
-    color: var(--dark);
-    border-color: var(--highlight);
+    background: rgba(255, 255, 255, 0.34);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
 /* ---------- Layout ---------- */
@@ -157,11 +197,7 @@ img {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space);
-    padding: var(--space);
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-        url("wall/bg21.jpg") center / cover no-repeat,
-        var(--bg);
+    padding: calc(var(--space) * 1.25) var(--space) calc(var(--space) * 1.5);
 }
 
 .aside ul {
@@ -173,25 +209,46 @@ img {
 
 .aside a {
     display: block;
-    padding: 0.35rem 0.9rem;
-    border: 2px solid var(--accent);
-    border-radius: 6px;
-    background: rgba(30, 41, 56, 0.7);
-    color: var(--link);
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    background: var(--glass-fill);
+    border: var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+    color: var(--text);
     text-decoration: none;
-    transition: background-color 0.2s, color 0.2s;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s;
 }
 
 .aside a:hover {
-    background: var(--accent);
-    color: var(--dark);
+    background: var(--glass-fill-strong);
+    transform: translateY(-3px) scale(1.04);
 }
 
+/* main glass panel with a soft diagonal sheen */
 .main {
-    background: var(--panel);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    padding: calc(var(--space) * 1.5);
+    position: relative;
+    overflow: hidden;
+    border-radius: calc(var(--radius) + 6px);
+    padding: calc(var(--space) * 1.75);
+    background: var(--glass-fill);
+    border: var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+}
+
+.main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.16) 42%, transparent 58%);
+}
+
+.main > * {
+    position: relative;
 }
 
 .main > * + * {
@@ -199,24 +256,34 @@ img {
 }
 
 .main h1 {
-    color: var(--heading);
     font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.2rem);
     line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 .prose {
     max-width: 70ch;
+    color: var(--text-soft);
+}
+
+.prose p + p {
+    margin-top: 1rem;
 }
 
 /* ---------- Footer ---------- */
 
 .footer {
-    background: var(--alt-bg);
-    color: var(--text);
+    margin: 0 var(--space) var(--space);
     padding: var(--space);
     text-align: center;
     font-size: 0.9rem;
-    border-top: 2px solid var(--dark);
+    border-radius: var(--radius);
+    background: var(--glass-fill);
+    border: var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
 }
 
 .footer a {
@@ -228,7 +295,7 @@ img {
 .profile-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1rem;
+    gap: 1.1rem;
 }
 
 .card {
@@ -236,19 +303,29 @@ img {
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
-    padding: 1rem;
+    padding: 1.1rem;
     text-align: center;
-    background: var(--alt-bg);
-    border: 2px solid var(--dark);
-    border-radius: 20px;
+    border-radius: var(--radius);
+    background: var(--glass-fill);
+    border: var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s;
+}
+
+.card:hover {
+    background: var(--glass-fill-strong);
+    transform: translateY(-6px);
 }
 
 .card img {
     width: 160px;
     height: 160px;
     object-fit: cover;
-    border: 5px solid #808080;
     border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .card figcaption {
@@ -259,11 +336,12 @@ img {
 }
 
 .card p {
-    background: var(--card);
-    color: whitesmoke;
     font-size: 0.95rem;
-    border-radius: var(--radius);
+    color: var(--text-soft);
     padding: 0.5rem 0.75rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 /* ---------- Contact form ---------- */
@@ -271,11 +349,12 @@ img {
 .contact-form {
     max-width: 36rem;
     padding: 1.25rem;
-    border: 2px solid aqua;
-    border-radius: var(--radius);
-    color: #f0b4ec;
     display: grid;
     gap: 1rem;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .field {
@@ -297,12 +376,32 @@ img {
 .contact-form select,
 .contact-form textarea {
     width: 100%;
-    padding: 0.55rem 0.7rem;
+    padding: 0.6rem 0.85rem;
     font: inherit;
     color: var(--text);
-    background: var(--card);
-    border: 2px solid aqua;
-    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.18);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(94, 242, 208, 0.35);
+}
+
+.contact-form option {
+    color: #111;
 }
 
 .contact-form textarea {
@@ -312,25 +411,87 @@ img {
 
 .contact-form button {
     justify-self: start;
-    padding: 0.6rem 1.6rem;
+    padding: 0.65rem 1.8rem;
     font: inherit;
     font-weight: 700;
-    color: var(--dark);
-    background: var(--accent);
-    border: none;
-    border-radius: var(--radius);
+    color: #fff;
     cursor: pointer;
-    transition: transform 0.15s, background-color 0.2s;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(94, 242, 208, 0.55), rgba(124, 58, 237, 0.55));
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 8px 22px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
 }
 
 .contact-form button:hover {
-    background: var(--highlight);
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 .form-note {
     font-size: 0.85rem;
-    color: #d1d5db;
+    color: var(--text-soft);
+}
+
+/* ---------- Magnifier lens (cursor) ---------- */
+
+.lens {
+    --lens-size: 170px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: var(--lens-size);
+    height: var(--lens-size);
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.55;
+    transition: opacity 0.2s ease, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.lens.is-active {
+    opacity: 1;
+    scale: 1;
+}
+
+.lens-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+    pointer-events: none;
+}
+
+/* glass highlights over the magnified pixels */
+.lens::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.5), transparent 32%),
+        radial-gradient(circle at 70% 85%, rgba(255, 255, 255, 0.18), transparent 35%);
+    box-shadow:
+        inset 0 0 22px rgba(255, 255, 255, 0.35),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.18);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .lens {
+        display: none;
+    }
 }
 
 /* ---------- Larger screens ---------- */
@@ -339,7 +500,7 @@ img {
     .container {
         grid-template-columns: 13rem 1fr;
         align-items: start;
-        padding: calc(var(--space) * 1.5);
+        padding: calc(var(--space) * 1.75) calc(var(--space) * 1.5) calc(var(--space) * 2);
     }
 
     .aside ul {
@@ -347,8 +508,25 @@ img {
     }
 
     .logo {
-        width: 90px;
-        height: 90px;
+        width: 94px;
+        height: 94px;
+    }
+
+    .footer {
+        margin: 0 calc(var(--space) * 1.5) calc(var(--space) * 1.5);
+    }
+}
+
+/* ---------- Fallbacks ---------- */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav,
+    .aside a,
+    .main,
+    .card,
+    .footer,
+    .logo {
+        background: rgba(30, 41, 56, 0.85);
     }
 }
 
@@ -356,5 +534,9 @@ img {
     * {
         transition: none !important;
         scroll-behavior: auto !important;
+    }
+
+    .lens {
+        display: none;
     }
 }
