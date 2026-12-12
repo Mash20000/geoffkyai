@@ -3,70 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="pgcss.css">
+    <meta name="description" content="Profile of Dr. Geof Kariuki Kayai, owner of the Geoff Support Website.">
+    <meta name="theme-color" content="#1e2938">
 
+    <title>Profile – Dr. Geof Kariuki Kayai</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
     <header class="header">
-        <logo>GEOFF</logo>
-        <h1>GEOFF SUPPORT WEBSITE</h1>
+        <a class="logo" href="index.html" aria-label="Geoff Support Website home">GEOFF</a>
+        <p class="site-title">GEOFF SUPPORT WEBSITE</p>
     </header>
-    <nav class="nav">
+
+    <nav class="nav" aria-label="Main">
         <ul>
             <li><a href="index.html">HOME</a></li>
             <li><a href="about.html">ABOUT</a></li>
-            <li><a href="profile.html">PROFILE</a></li>
+            <li><a href="profile.html" aria-current="page">PROFILE</a></li>
             <li><a href="contact.html">CONTACT</a></li>
         </ul>
     </nav>
+
     <div class="container">
-        <aside class="aside">
+        <aside class="aside" aria-label="Social links">
             <ul>
-                <li><a href="Facebook">Facebook</a></li>
-                <li><a href="Whatsapp">Whatsapp</a></li>
-                <li><a href="instagram">Instagram</a></li>
+                <!-- TODO: replace "#" with the real Facebook and Instagram page URLs -->
+                <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+                <li><a href="https://wa.me/254798890529" target="_blank" rel="noopener">WhatsApp</a></li>
+                <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
             </ul>
         </aside>
-        <main class="main profile">
-            <section class="section">
-                <figure><img src="images/1745852618513.jpg" alt="profile image" width="200" height="200">
-                <figcaption>Dr. Geoff Kariuki</figcaption>
+
+        <main class="main" id="content">
+            <h1>Profile</h1>
+
+            <div class="profile-grid">
+                <figure class="card">
+                    <img src="images/1745852618513.jpg" alt="Dr. Geoff Kariuki" width="160" height="160" loading="lazy">
+                    <figcaption>Dr. Geoff Kariuki</figcaption>
+                    <p>The owner of the website and responsible for support.</p>
                 </figure>
-                <p>The owner of the website and responsiple for support</p>
-            </section>
-            <section class="section">
-                <figure><img src="images/1745852473045.jpg" alt="profile image" width="200" height="200">
-                <figcaption>Dr. Geoff Kariuki</figcaption>
+
+                <figure class="card">
+                    <img src="images/1745852473045.jpg" alt="Dr. Geoff Kariuki" width="160" height="160" loading="lazy">
+                    <figcaption>Dr. Geoff Kariuki</figcaption>
+                    <p>The owner of the website and responsible for support.</p>
                 </figure>
-                <p>The owner of the website and responsiple for support</p>
-            </section>
-            <section class="section">
-                <figure><img src="images/1745655370442.jpg" alt="profile image" width="200" height="200">
-                <figcaption>Dr. Geoff Kariuki</figcaption>
+
+                <figure class="card">
+                    <img src="images/1745655370442.jpg" alt="Dr. Geoff Kariuki" width="160" height="160" loading="lazy">
+                    <figcaption>Dr. Geoff Kariuki</figcaption>
+                    <p>The owner of the website and responsible for support.</p>
                 </figure>
-                <p>The owner of the website and responsiple for support</p>
-            </section>
-            <section class="section">
-                <figure><img src="images/1745852640424.jpg" alt="profile image" width="200" height="200">
-                <figcaption>Dr. Geoff Kariuki</figcaption>
+
+                <figure class="card">
+                    <img src="images/1745852640424.jpg" alt="Dr. Geoff Kariuki" width="160" height="160" loading="lazy">
+                    <figcaption>Dr. Geoff Kariuki</figcaption>
+                    <p>The owner of the website and responsible for support.</p>
                 </figure>
-                <p>The owner of the website and responsiple for support</p>
-            </section>
-            <section class="section">
-                <figure><img src="images/1745852689750.jpg" alt="profile image" width="200" height="200">
-                <figcaption>Dr. Geoff Kariuki</figcaption>
+
+                <figure class="card">
+                    <img src="images/1745852689750.jpg" alt="Dr. Geoff Kariuki" width="160" height="160" loading="lazy">
+                    <figcaption>Dr. Geoff Kariuki</figcaption>
+                    <p>The owner of the website and responsible for support.</p>
                 </figure>
-                <p>The owner of the website and responsiple for support</p>
-            </section>
-            <button class="add" value="add">
-                <h1>+</h1>
-            </button>
+            </div>
         </main>
     </div>
+
     <footer class="footer">
-        <p>Designed by Dr Tech. all rights reserved on Copyright © 2025whatsapp +254798890529</p>
+        <p>&copy; <span data-year>2025</span> Dr. Geof Kariuki Kayai. All rights reserved. Designed by Dr Tech · <a href="https://wa.me/254798890529" target="_blank" rel="noopener">WhatsApp +254 798 890 529</a></p>
     </footer>
+
+    <script src="script.js" defer></script>
 </body>
 </html>
